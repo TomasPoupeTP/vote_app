@@ -1,8 +1,10 @@
-// Údaje z Firebase konzole. Dokud jsou prázdné, aplikace běží ve zkušebním
-// režimu a hlasy ukládá jen do tohoto zařízení.
-// Firebase apiKey není tajný, na webu je vidět vždy. Data chrání pravidla
-// v souboru database.rules.json.
+// Nastavení pozvánky. Všechno v tomto souboru je veřejné.
 export const config = {
-  apiKey: "",
-  databaseURL: "", // např. https://vote-app-xxxxx-default-rtdb.europe-west1.firebasedatabase.app
+  // Adresa webové aplikace z Apps Scriptu (končí na /exec). Bez ní se odpovědi neodesílají.
+  scriptUrl: "",
+  couple: "",  // např. "Anna a Jakub"
+  date: "",    // rok-měsíc-den, např. "2027-06-19"
+  place: "",   // např. "Zahrada u mlýna"
+  // Když části dne změníš, uprav je stejně i v google/Kod.gs.
+  parts: ["Obřad", "Hostina", "Večerní zábava"],
 };

@@ -1,8 +1,8 @@
 // Nejdřív síť, při výpadku cache: nová verze se tak projeví hned po nahrání.
-// Databáze (jiná doména) se necachuje. Při přidání souboru zvyš číslo verze.
-const CACHE = "vote-app-v2";
-const ASSETS = ["./", "manifest.webmanifest", "css/style.css", "img/kvety.svg", "js/app.js", "js/backend.js",
-  "js/config.js", "js/qr.js", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+// Odesílání do tabulky (jiná doména) se necachuje. Při přidání souboru zvyš číslo verze.
+const CACHE = "vote-app-v3";
+const ASSETS = ["./", "manifest.webmanifest", "css/style.css", "img/kvety.svg", "js/app.js",
+  "js/config.js", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

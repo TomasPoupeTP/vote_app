@@ -37,16 +37,12 @@ input:is([type=text], [type=number], [type=date]) {
   color: var(--text); background: var(--input); border: 1px solid var(--border); border-radius: 8px;
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.option-edit { display: flex; gap: 8px; margin-bottom: 8px; }
-.option-edit input { margin: 0; }
 button {
   min-height: 44px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px;
   font: inherit; font-weight: 600; color: var(--text); background: var(--hover); cursor: pointer;
 }
 button:disabled { opacity: .5; cursor: default; }
 button.primary { width: 100%; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-button.danger { color: var(--red); }
-.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice {
   display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 10px 12px;
   margin-bottom: 8px; border: 1px solid var(--border); border-radius: 8px;
@@ -55,20 +51,3 @@ button.danger { color: var(--red); }
 .choice:has(input:checked) { border-color: var(--accent); }
 .choice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 form > .primary { margin-top: 8px; }
-.result { margin-bottom: 16px; overflow-wrap: anywhere; }
-.result:last-child { margin-bottom: 0; }
-.result-head { display: flex; justify-content: space-between; gap: 12px; }
-.result-head b { white-space: nowrap; }
-.bar { height: 8px; margin: 6px 0; border-radius: 4px; background: var(--hover); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--bloom); }
-.list a {
-  display: block; padding: 12px 0; color: var(--text); text-decoration: none;
-  border-bottom: 1px solid var(--border); overflow-wrap: anywhere;
-}
-.qr { display: block; width: min(100%, 260px); margin: 14px auto 0; border-radius: 8px; }
-.toast {
-  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%); padding: 10px 16px; border-radius: 8px; max-width: 90vw;
-  background: var(--text); color: var(--bg); opacity: 0; pointer-events: none; transition: opacity .2s;
-}
-.toast.show { opacity: 1; }
