@@ -41,14 +41,15 @@ async function send(answer) {
   if (!body.ok) throw new AppError(body.error || "Odpověď se nepodařilo uložit. Zkus to za chvíli.");
 }
 
-function invitation() {
+function invitation(answered) {
   const date = config.date && new Date(`${config.date}T12:00`).toLocaleDateString("cs-CZ",
     { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const details = [date, config.place].filter(Boolean).join("\n");
+  const details = [date, config.time, config.place].filter(Boolean).join("\n");
   return [
     config.couple && el("p", { className: "kicker", textContent: "Zveme vás na svatbu" }),
     el("h1", { textContent: config.couple || "Zveme vás na svatbu" }),
     details && el("p", { className: "details", textContent: details }),
+    !answered && config.note && el("p", { textContent: config.note }),
   ];
 }
 
@@ -104,7 +105,7 @@ function showForm(mine) {
 
 function showThanks(answer) {
   const people = answer.count === 1 ? "1 člověk" : `${answer.count} ${answer.count < 5 ? "lidé" : "lidí"}`;
-  app.replaceChildren(el("section", { className: "card" }, invitation(),
+  app.replaceChildren(el("section", { className: "card" }, invitation(true),
     el("h2", { textContent: answer.coming ? "Díky, těšíme se!" : "Díky za odpověď, budeš nám chybět." }),
     el("p", { className: "details", textContent: answer.coming
       ? `${answer.name}, ${people}\n${answer.parts.join(", ")}` : answer.name }),
