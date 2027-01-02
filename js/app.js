@@ -15,8 +15,8 @@ function field(label, props) {
   const input = el("input", { type: "text", ...props });
   return [input, el("label", { className: "field" }, label, input)];
 }
-function radio(label, checked) {
-  const input = el("input", { type: "radio", name: "coming", checked });
+function radio(label) {
+  const input = el("input", { type: "radio", name: "coming" });
   return [input, el("label", { className: "choice" }, input, el("span", { textContent: label }))];
 }
 
@@ -53,14 +53,17 @@ function invitation(answered) {
   ];
 }
 
-function showForm(mine) {
-  const [name, nameField] = field("Jméno a příjmení", { maxLength: 60, autocomplete: "name", value: mine?.name || "" });
-  const [yes, yesLabel] = radio("Přijdu", mine?.coming === true);
-  const [no, noLabel] = radio("Nemůžu přijít", mine?.coming === false);
-  const [count, countField] = field("Kolik vás přijde (včetně tebe)", { type: "number", min: 1, max: 20, value: mine?.count || 1 });
+function showForm() {
+  // Každý formulář má vlastní id, takže se zapíše na nový řádek. Opakování téhož formuláře
+  // po výpadku internetu id zachová, aby jedna odpověď nebyla v tabulce dvakrát.
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const [name, nameField] = field("Jméno a příjmení", { maxLength: 60, autocomplete: "name" });
+  const [yes, yesLabel] = radio("Přijdu");
+  const [no, noLabel] = radio("Nemůžu přijít");
+  const [count, countField] = field("Kolik vás přijde (včetně tebe)", { type: "number", min: 1, max: 20, value: 1 });
   const boxes = config.parts.map((p) =>
-    el("input", { type: "checkbox", value: p, checked: mine?.coming ? mine.parts.includes(p) : true }));
-  const details = el("div", { hidden: !yes.checked }, countField,
+    el("input", { type: "checkbox", value: p, checked: true }));
+  const details = el("div", { hidden: true }, countField,
     el("p", { className: "muted", textContent: "Čeho se zúčastníš" }),
     boxes.map((b) => el("label", { className: "choice" }, b, el("span", { textContent: b.value }))));
   yes.onchange = no.onchange = () => { details.hidden = !yes.checked; };
@@ -84,11 +87,8 @@ function showForm(mine) {
       if (coming && !(Number.isInteger(n) && n >= 1 && n <= 20)) throw new AppError("Počet osob musí být od 1 do 20.");
       if (coming && !parts.length) throw new AppError("Označ aspoň jednu část dne.");
       const answer = {
-        // Podle id tabulka pozná změnu odpovědi a přepíše původní řádek.
-        id: mine?.id || Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join(""),
-        name: name.value.trim(), coming, count: coming ? n : 0, parts: coming ? parts : [],
+        id, name: name.value.trim(), coming, count: coming ? n : 0, parts: coming ? parts : [],
       };
-      mine = answer; // při opakování po výpadku použijeme stejné id, aby nevznikl druhý řádek
       await send(answer);
       localStorage.setItem(KEY, JSON.stringify(answer));
       showThanks(answer);
@@ -109,11 +109,11 @@ function showThanks(answer) {
     el("h2", { textContent: answer.coming ? "Díky, těšíme se!" : "Díky za odpověď, budeš nám chybět." }),
     el("p", { className: "details", textContent: answer.coming
       ? `${answer.name}, ${people}\n${answer.parts.join(", ")}` : answer.name }),
-    el("button", { textContent: "Změnit odpověď", onclick: () => showForm(answer) })));
+    el("button", { textContent: "Odeslat další odpověď", onclick: showForm })));
   window.scrollTo(0, 0);
 }
 
 document.getElementById("demo").hidden = Boolean(config.scriptUrl);
 const saved = load();
-if (saved) showThanks(saved); else showForm(null);
+if (saved) showThanks(saved); else showForm();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

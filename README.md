@@ -20,5 +20,6 @@ Po změně `Kod.gs` zvol **Nasadit → Spravovat nasazení → Upravit → Nová
 
 - Jména snoubenců, datum a místo se nastavují v `js/config.js` a jsou veřejné.
 - Kdo zná odkaz, může poslat odpověď, ale tabulku nevidí. Jméno se neověřuje.
-- Když host odpověď změní ve stejném prohlížeči, přepíše se jeho původní řádek.
+- Každé odeslání se zapíše na nový řádek, i ze stejného telefonu. Když host odpověď opraví,
+  starý řádek smaž, jinak se započítá dvakrát.
 - Řádek hosta můžeš v tabulce smazat, součty se přepočítají. První dva řádky nech být.
